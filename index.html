@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="" pt-BR>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap"rel="stylesheet">
+    <title>Signature Generator</title>
+</head>
+
+<body>
+    <header class="generate-header"></header>
+    <h1 class="generate-title">Gerador de Assinatura</h1>
+
+    <main class="generator">
+        <section class="generator-container">
+            <div class="side-left">
+                <h1>Dados</h1>
+                <form class="form">
+
+                    <div class="field">
+                        <label for="name">Nome</label>
+                        <input id="name" type="text" name="name" placeholder="Alex Johnsone">
+                    </div>
+
+                    <div class="field">
+                        <label for="profession">Profissão</label>
+                        <input id="profession" type="text" name="profession" placeholder="Product Designer">
+                    </div>
+
+                    <div class="field">
+                        <label for="telephone">Telefone</label>
+                        <input id="telephone" type="tel" name="telephone" placeholder="(11) 91234-5678">
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" name="email" placeholder="alex@company.com">
+                    </div>
+
+                    <div class="field full">
+                        <label for="link">Site</label>
+                        <input id="link" type="text" name="link" placeholder="www.techflow.inc">
+                    </div>
+                    <div class="field full">
+                        <label for="photo">Foto</label>
+                        <input type="file" id="photo" accept="image/*">
+                    </div>
+
+
+                </form>
+            </div>
+
+            <div class="side-right">
+                <!-- BEGIN: Signature Preview Card -->
+                <div class="signature-card" data-purpose="signature-card">
+                    <!-- This container mimics the email client's viewport -->
+                    <div id="signature" class="signature-container">
+                        <!-- BEGIN: Profile Picture -->
+                        <div class="avatar-container" data-purpose="avatar-container">
+                            <img id="template-photo" alt="Imagem de Perfil" class="avatar-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz3COMt3Zq-Hr5A6vOCmKP0Uhk2Yxi7KWDjW2tFVK2fy91gxde-okAfjtd3bMX8nNnyAuhT3_DKEFU2i5yPlbxOKHHZI6kY0c9QC2qiEO5qXZ22oXxxVr-vf5rNlioYz_o10pilgDG9jyZzwd5mDc3Dn4It371Qw3bgLHStKIarlR4WQWYDVHLw5-dS2X68bCRifdVn-ddVWQFBfeOeRYPWE6jKzFXcstse-4dCJmP7eUm1iqGT-xFQKVT10yki5bpSTsm5k5RGLo" />
+                        </div>
+                        <!-- END: Profile Picture -->
+                        <!-- BEGIN: Contact Information -->
+                        <div class="contact-details" data-purpose="contact-details">
+                            <h2 id="template-name" class="name">Alex Johnson</h2>
+                            <p id="template-profession" class="title">Product Designer | TechFlow Inc.</p>
+                            <div class="contact-info">
+                                <!-- Phone -->
+                                <div class="info-row">
+                                    <span class="label">P:</span>
+                                    <span id="template-telephone" class="value">(11) 91234-5678</span>
+                                </div>
+                                <!-- Email -->
+                                <div class="info-row">
+                                    <span class="label">E:</span>
+                                    <a id="template-email" class="link"
+                                        href="mailto:alex@company.com">alex@company.com</a>
+                                </div>
+                                <!-- Website -->
+                                <div class="info-row">
+                                    <span class="label">W:</span>
+                                    <a id="template-link" class="link" href="#" target="_blank">www.techflow.inc</a>
+                                </div>
+                            </div>
+                            <!-- BEGIN: Social Icons 
+                            <div class="social-links" data-purpose="social-links">
+                                <a class="social-icon" href="#" title="LinkedIn">
+                                    <svg fill="#0066ff" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                                        </path>
+                                    </svg>
+                                </a>
+                            </div>
+                            -->
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <div class="btn-group">
+                            <button id="copy-signature" class="btn btn-primary">
+                                <svg class="svg-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                                Copiar Assinatura
+                            </button>
+                            <!--
+                            <button class="btn btn-secondary">
+                                Save Signature
+                            </button>
+                            -->
+                        </div>
+
+                        <!-- 
+                        <div class="export-section">
+                            <span class="export-label">Quick Export</span>
+                            <button class="icon-btn">
+                                <svg class="svg-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                            </button>
+                            <button class="icon-btn">
+                                <svg class="svg-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
